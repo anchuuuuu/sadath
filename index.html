@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/ac42c3b1f7.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+
+    <style>
+        .menu-section {
+            background-color: white;
+        }
+        .menu-item-card {
+            border-radius: 16px;
+        }
+        .menu-item-image {
+            border-radius: 16px;
+            width: 100%;
+            height: 200px; /* Fixed height for consistency */
+            object-fit: cover;
+        }
+        .menu-card-title {
+            color: #323f4b;
+            font-family: "Roboto";
+            font-size: 18px;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+        .menu-card-price {
+            color: #d0b200;
+            font-family: "Roboto";
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .menu-card-link {
+            color: #d0b200;
+            font-family: "Roboto";
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/food-munch-img.png" class="food-munch-logo" style="height: 50px;" />
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link" href="cart.html" id="navItem3">Cart</a>
+                    <a class="nav-link active" id="navItem1" href="#wcuSection">Why Choose Us?</a>
+                    <a class="nav-link" href="#exploreMenuSection" id="navItem2">Explore Menu</a>
+                    <a class="nav-link" href="#deliveryPaymentSection" id="navItem3">Delivery & Payment</a>
+                    <a class="nav-link" href="#followUsSection" id="navItem4">Follow Us</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="banner-section-bg-container d-flex justify-content-center flex-column" style="background-image: url('https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/food-munch-banner-bg.png'); height: 100vh; background-size: cover; margin-top: 60px;">
+        <div class="text-center">
+            <h1 class="banner-heading mb-3" style="color: white; font-weight: bold; font-size: 45px;">Welcome to Food Munch</h1>
+            <p class="banner-caption mb-4" style="color: white; font-size: 24px;">Eat Smart & Healthy</p>
+            <button class="btn btn-warning" onclick="document.getElementById('exploreMenuSection').scrollIntoView({behavior: 'smooth'});">View Menu</button>
+        </div>
+    </div>
+
+    <div class="wcu-section pt-5 pb-5" id="wcuSection">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="wcu-section-heading">Why Choose Us?</h1>
+                    <p class="wcu-section-description">
+                        We use both original recipes and classic versions of famous food items.
+                    </p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="wcu-card p-3 mb-3 shadow">
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/food-serve.png" class="wcu-card-image" style="height: 90px;"/>
+                        <h1 class="wcu-card-title mt-3">Food Service</h1>
+                        <p class="wcu-card-description">
+                            Experience fine dining at the comfort of your home. All our orders are carefully packed.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="wcu-card p-3 mb-3 shadow">
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/fruits-img.png" class="wcu-card-image" style="height: 90px;" />
+                        <h1 class="wcu-card-title mt-3">Fresh Food</h1>
+                        <p class="wcu-card-description">
+                            The Fresh Food group provides fresh-cut fruits and vegetables directly picked from our partner farms.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="wcu-card p-3 mb-3 shadow">
+                        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/offers-img.png" class="wcu-card-image" style="height: 90px;" />
+                        <h1 class="wcu-card-title mt-3">Best Offers</h1>
+                        <p class="wcu-card-description">
+                            Food Coupons & Offers upto
+                            <span class="offers">50% OFF</span>
+                            and Exclusive Promo Codes on all Online Food Orders.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-section pt-5 pb-5" id="exploreMenuSection">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 mb-4">
+                    <h1 class="menu-section-heading">Explore Menu</h1>
+                </div>
+                <div id="menuContainer" class="row w-100">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // 1. THIS IS YOUR DATA (JSON)
+        // Add, remove, or edit items here.
+        const foodItems = [
+            {
+                id: 1,
+                name: "Non-Veg Starters",
+                price: 500,
+                image: "https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/em-ginger-fried-prawns-img.png",
+                category: "Non-Veg"
+            },
+            {
+                id: 2,
+                name: "Veg Starters",
+                price: 300,
+                image: "https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/em-veg-starters-img.png",
+                category: "Veg"
+            },
+            {
+                id: 3,
+                name: "Tomato Soup",
+                price: 150,
+                image: "https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/em-soup-img.png",
+                category: "Soups"
+            },
+            {
+                id: 4,
+                name: "Chicken Biryani",
+                price: 450,
+                image: "https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/em-hyderabadi-biryani-img.png",
+                category: "Main"
+            },
+            {
+                id: 5,
+                name: "Grilled Fish",
+                price: 550,
+                image: "https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/em-grilled-fish-img.png",
+                category: "Fish"
+            },
+            {
+                id: 6,
+                name: "Hakka Noodles",
+                price: 250,
+                image: "https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/em-chinese-noodles-img.png",
+                category: "Noodles"
+            },
+            {
+                id: 7,
+                name: "Chocolate Dessert",
+                price: 200,
+                image: "https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/em-chocolate-pudding-img.png",
+                category: "Desserts"
+            },
+            {
+                id: 8,
+                name: "Gluten Free Salad",
+                price: 280,
+                image: "https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/em-gluten-free-pasta-img.png",
+                category: "Salads"
+            }
+        ];
+
+        // 2. CART LOGIC
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        function saveCart() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        function addToCart(id, name, price, img) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ id, name, price, img, qty: 1 });
+            }
+            saveCart();
+            alert(`${name} added to cart!`);
+            showGoToCartButton();
+        }
+
+        function showGoToCartButton() {
+            if (!document.getElementById("goToCartBtn")) {
+                const btn = document.createElement("a");
+                btn.href = "cart.html";
+                btn.id = "goToCartBtn";
+                btn.className = "btn btn-success";
+                btn.innerText = "Go to Cart 🛒";
+                btn.style.position = "fixed";
+                btn.style.bottom = "20px";
+                btn.style.left = "50%";
+                btn.style.transform = "translateX(-50%)";
+                btn.style.zIndex = "1000";
+                btn.style.padding = "10px 30px";
+                btn.style.fontWeight = "bold";
+                btn.style.borderRadius = "25px";
+                document.body.appendChild(btn);
+            }
+        }
+
+        // 3. DYNAMIC RENDERING FUNCTION
+        function renderMenu() {
+            const container = document.getElementById("menuContainer");
+            
+            // Loop through the data and create HTML string
+            let htmlContent = "";
+            
+            foodItems.forEach(item => {
+                htmlContent += `
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="menu-item-card shadow p-3 mb-3">
+                            <img src="${item.image}" class="menu-item-image w-100" />
+                            <h1 class="menu-card-title">${item.name}</h1>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <p class="menu-card-price mb-0">₹${item.price}</p>
+                                <button class="btn btn-outline-warning btn-sm" 
+                                    onclick="addToCart(${item.id}, '${item.name}', ${item.price}, '${item.image}')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Inject the HTML into the container
+            container.innerHTML = htmlContent;
+        }
+
+        // 4. Initialize the page
+        document.addEventListener("DOMContentLoaded", function () {
+            renderMenu(); // Load the items
+            if(cart.length > 0) showGoToCartButton(); // Show cart btn if items exist
+        });
+
+    </script>
+</body>
+
+</html>
